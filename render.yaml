@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: g7-brawl
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
