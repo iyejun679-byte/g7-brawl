@@ -73,13 +73,13 @@ export function drawCartoonHead(
   ctx.strokeStyle = INK;
   ctx.lineWidth = 1.6;
   ctx.beginPath();
-  if (cls === 'andy' || cls === 'jun') {
-    // Curly / wavy outline
-    const bumps = cls === 'andy' ? 9 : 7;
+  if (cls === 'jun') {
+    // Curly outline
+    const bumps = 10;
     for (let i = 0; i <= bumps; i++) {
       const a = Math.PI * 0.86 + (i / bumps) * Math.PI * 1.16;
-      const x = Math.cos(a) * 14.2;
-      const y = -2 + Math.sin(a) * 14;
+      const x = Math.cos(a) * 15;
+      const y = -2.5 + Math.sin(a) * 15;
       ctx.moveTo(x + 4.6, y);
       ctx.arc(x, y, 4.6, 0, Math.PI * 2);
     }
@@ -302,13 +302,20 @@ function drawFringe(ctx: CanvasRenderingContext2D, cls: FighterClass, look: Look
     ctx.lineTo(-7.4, -4);
     ctx.lineTo(-9.6, 1.6);
   } else if (cls === 'andy') {
-    ctx.moveTo(-13, -1);
-    for (const [x, y] of [[-12, -12], [-4, -17], [6, -16.6], [13.6, -10]] as const) ctx.quadraticCurveTo(x - 5, y - 1, x, y);
-    ctx.quadraticCurveTo(16, -5, 12, -4.8);
-    ctx.quadraticCurveTo(9, -2.8, 6.6, -5.4);
-    ctx.quadraticCurveTo(3, -2.8, 0.4, -5.4);
-    ctx.quadraticCurveTo(-3, -2.4, -6, -5);
-    ctx.quadraticCurveTo(-8, -2, -9, 0);
+    // Thick straight fringe, a little messy on top
+    ctx.moveTo(-14.4, 1);
+    ctx.quadraticCurveTo(-17, -14, -6, -17.4);
+    ctx.lineTo(-3, -16);
+    ctx.lineTo(1, -18.6);
+    ctx.lineTo(4, -16.4);
+    ctx.quadraticCurveTo(15, -16, 14.6, -4.6);
+    ctx.lineTo(11.6, -6.4);
+    ctx.lineTo(8.6, -3.6);
+    ctx.lineTo(6, -6.2);
+    ctx.lineTo(1.6, -3);
+    ctx.lineTo(-0.6, -5.8);
+    ctx.lineTo(-5.4, -2.4);
+    ctx.lineTo(-9.4, 1.2);
   } else if (cls === 'mj') {
     // Short, brushed up at the front
     ctx.moveTo(-14.2, 0);
@@ -330,15 +337,27 @@ function drawFringe(ctx: CanvasRenderingContext2D, cls: FighterClass, look: Look
     ctx.quadraticCurveTo(2, -3.8, -5, -4.2);
     ctx.lineTo(-9.4, 1.4);
   } else {
-    // Long wavy fringe, middle part
-    ctx.moveTo(-13.4, 0);
-    ctx.quadraticCurveTo(-19, -9, -11, -14);
-    ctx.quadraticCurveTo(-4, -20, 3, -16.6);
-    ctx.quadraticCurveTo(12, -19, 15, -10.6);
-    ctx.quadraticCurveTo(17, -5, 12.8, -2.6);
-    ctx.quadraticCurveTo(11.6, -7, 5.4, -11);
-    ctx.quadraticCurveTo(1.4, -4.4, -5.4, -4.4);
-    ctx.quadraticCurveTo(-7, -2, -9, 0.8);
+    // Big curly mop: overlapping curls, outline first so they merge into one shape
+    const curls = [
+      [-12.6, -3.4, 4], [-12, -10, 4.8], [-6.4, -14.6, 5], [0.4, -16, 5.2], [7, -14.2, 5],
+      [12.2, -9.6, 4.4], [13, -5, 3], [8, -7.6, 3.6], [2.4, -7.4, 4], [-3.6, -6.6, 4.2], [-8.6, -4.6, 3.8],
+    ] as const;
+    for (const [x, y, r] of curls) {
+      ctx.moveTo(x + r, y);
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    }
+    ctx.lineWidth = 2.6;
+    ctx.stroke();
+    ctx.fill();
+    ctx.strokeStyle = look.shine;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    for (const [x, y, r] of curls.slice(1, 9)) {
+      ctx.moveTo(x + r * 0.5 * Math.cos(3.4), y + r * 0.5 * Math.sin(3.4));
+      ctx.arc(x, y, r * 0.5, 3.4, 5.6);
+    }
+    ctx.stroke();
+    return;
   }
   ctx.closePath();
   ctx.fill();

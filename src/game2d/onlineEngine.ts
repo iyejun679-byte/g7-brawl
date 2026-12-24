@@ -618,7 +618,7 @@ export class OnlineEngine {
           : f.cls === 'ian' ? (f.ianReloadTimer > 0 ? '젓가락 뜯는 중' : `젓가락 ${f.ianChopsticks}/20`)
             : f.cls === 'jun' ? `골프공 ${f.junBalls}/3` : '';
       const status =
-        f.concussedTimer > 0 ? '어질어질' : f.lacesTiedTimer > 0 ? '신발끈 묶임' : f.slowedTimer > 0 ? '느려짐'
+        f.concussedTimer > 0 ? '뇌진탕' : f.lacesTiedTimer > 0 ? '신발끈 묶임' : f.slowedTimer > 0 ? '느려짐'
           : f.speedBoostTimer > 0 ? '가속!' : f.invulnTimer > 0 ? '보호 중' : '';
       self = {
         cls: f.cls, hp: Math.ceil(f.hp), maxHp: f.maxHp, shield: Math.round(f.shield), rollReady: f.rollCooldown <= 0,

@@ -837,7 +837,7 @@ export class DuelSimulation {
           type: 'callout',
           x: f.x,
           y: f.y - 118,
-          text: '으아악!! 대폭주!!',
+          text: '으아악!! 개지랄 폭주!!',
           color: '#84cc16',
           scale: 1.12,
         });
@@ -1347,7 +1347,7 @@ export class DuelSimulation {
                 type: 'callout',
                 x: cand.x,
                 y: cand.y - 108,
-                text: '어질어질 찍기!! 속도·공속 50%↓',
+                text: '뇌진탕 밟기!! 속도·공속 50%↓',
                 color: '#f59e0b',
                 scale: 1.2,
               });
@@ -2060,7 +2060,7 @@ export class DuelSimulation {
     const buffs: string[] = [];
     if (me.ianPunchPhase !== 'none') buffs.push('죽빵 장전');
     if (me.seanSpinTimer > 0) buffs.push('노트북 빙빙');
-    if (me.andyFrenzyTimer > 0) buffs.push('대폭주');
+    if (me.andyFrenzyTimer > 0) buffs.push('지랄 폭주');
     if (me.junQuadTimer > 0) buffs.push('4족 보행');
     if (me.speedBoostTimer > 0) buffs.push('운동화 가속');
     if (me.cls === 'sean' && me.seanLaptopReloadTimer > 0) {
@@ -2069,7 +2069,7 @@ export class DuelSimulation {
 
     const debuffs: string[] = [];
     if (me.lacesTiedTimer > 0) debuffs.push('신발끈 묶임');
-    if (me.concussedTimer > 0) debuffs.push('어질어질 50%');
+    if (me.concussedTimer > 0) debuffs.push('뇌진탕 50%');
     if (me.slowedTimer > 0) debuffs.push('노트북 둔화');
     if (me.knockedDownTimer > 0) debuffs.push('넘어짐!');
 

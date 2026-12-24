@@ -535,7 +535,7 @@ function drawWmsFighter(
       statusText = '넘어짐!!';
       statusColor = '#fb923c';
     } else if (f.concussedTimer > 0) {
-      statusText = '어질어질 (50%↓)';
+      statusText = '뇌진탕 (50%↓)';
       statusColor = '#facc15';
     } else if (f.slowedTimer > 0) {
       statusText = '노트북 둔화';
@@ -544,7 +544,7 @@ function drawWmsFighter(
       statusText = '4족 보행!';
       statusColor = '#c084fc';
     } else if (f.andyFrenzyTimer > 0) {
-      statusText = '폭주!';
+      statusText = '지랄 폭주!';
       statusColor = '#ef4444';
     }
 
